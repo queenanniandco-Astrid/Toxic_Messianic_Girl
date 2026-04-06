@@ -7,6 +7,27 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_iemlq"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iemlq"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.25
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_x0rvs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oj2ic"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_51nbh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_owc7x"]
+emission_enabled = true
+emission_energy_multiplier = 5.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_iemlq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x0rvs"]
+albedo_color = Color(0.13368082, 0.05749958, 0.096805744, 1)
+
 [node name="Apartment" type="Node3D" unique_id=79033550]
 script = ExtResource("1_p63oj")
 
@@ -17,9 +38,83 @@ transform = Transform3D(4.9340324, 0, 0, 0, 3.121001, 0, 0, 0, 2.2371671, -0.008
 mesh = SubResource("PlaneMesh_p63oj")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=157810797]
+visible = false
 mesh = SubResource("BoxMesh_iemlq")
 script = ExtResource("2_iemlq")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=80076392]
 transform = Transform3D(0.99582577, -0.0027662388, 0.09123271, -0.024567481, 0.95452976, 0.29710162, -0.08790619, -0.29810283, 0.95047736, 1.3880327, 0.40935266, 2.8078632)
 fov = 93.53447
+
+[node name="Kiko" type="CharacterBody3D" parent="." unique_id=1461631463]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Kiko" unique_id=1798541813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7230302, 0)
+material_override = SubResource("StandardMaterial3D_iemlq")
+transparency = 0.09
+mesh = SubResource("CapsuleMesh_x0rvs")
+
+[node name="Eye_Socket_L" type="MeshInstance3D" parent="Kiko" unique_id=962454359]
+transform = Transform3D(0.15, 0, 0, 0, 0.25, 0, 0, 0, 0.05, 0.21635139, 1.1305624, 0.46720278)
+material_override = SubResource("StandardMaterial3D_oj2ic")
+mesh = SubResource("SphereMesh_51nbh")
+
+[node name="Pupil_L2" type="MeshInstance3D" parent="Kiko/Eye_Socket_L" unique_id=1423722550]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 1.1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_owc7x")
+mesh = SubResource("SphereMesh_51nbh")
+
+[node name="Eye_Socket_R" type="MeshInstance3D" parent="Kiko" unique_id=648591144]
+transform = Transform3D(0.15, 0, 0, 0, 0.25, 0, 0, 0, 0.05, -0.12259042, 1.1305624, 0.49436617)
+material_override = SubResource("StandardMaterial3D_oj2ic")
+mesh = SubResource("SphereMesh_51nbh")
+
+[node name="Pupil_L2" type="MeshInstance3D" parent="Kiko/Eye_Socket_R" unique_id=28576665]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 1.1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_owc7x")
+mesh = SubResource("SphereMesh_51nbh")
+
+[node name="Mouth_Base" type="MeshInstance3D" parent="Kiko" unique_id=70047307]
+transform = Transform3D(0.15, 0, 0, 0, 0.1, 0, 0, 0, 0.02, 0.022143602, 0.8570601, 0.5074203)
+material_override = SubResource("StandardMaterial3D_oj2ic")
+mesh = SubResource("PrismMesh_iemlq")
+
+[node name="Pupil_L2" type="MeshInstance3D" parent="Kiko/Mouth_Base" unique_id=1595074963]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 1.1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_owc7x")
+mesh = SubResource("SphereMesh_51nbh")
+
+[node name="Spiky_Hair" type="CSGCombiner3D" parent="Kiko" unique_id=1098242607]
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Kiko/Spiky_Hair" unique_id=1526470420]
+transform = Transform3D(0.6, 0, 0, 0, 1.2, 0, 0, 0, 0.2, 0, 0.75742364, -0.9268919)
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Kiko/Spiky_Hair" unique_id=252296162]
+transform = Transform3D(1, 0, 0, 0, 0.9912248, -0.13218716, 0, 0.13218716, 0.9912248, 0.0032912493, 1.5251498, -0.63456064)
+polygon = PackedVector2Array(0, 1, 1, -1, -1, -1)
+depth = 0.05
+material = SubResource("StandardMaterial3D_x0rvs")
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="Kiko/Spiky_Hair" unique_id=450228287]
+transform = Transform3D(0.24947873, -0.43319228, 0.010236272, 0.4332851, 0.2495274, -0.00020165602, -0.0049337503, 0.008971065, 0.49989513, -0.61284155, 1.6730218, -0.63456064)
+polygon = PackedVector2Array(0, 1, 1, -1, -1, -1)
+depth = 0.05
+material = SubResource("StandardMaterial3D_x0rvs")
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="Kiko/Spiky_Hair" unique_id=1494532439]
+transform = Transform3D(-0.07941416, -0.49358714, 0.008074081, 0.49362844, -0.07931784, 0.006295331, -0.0049337507, 0.008971066, 0.4998952, -0.622, 0.998, -0.635)
+polygon = PackedVector2Array(0, 1, 1, -1, -1, -1)
+depth = 0.05
+material = SubResource("StandardMaterial3D_x0rvs")
+
+[node name="CSGPolygon3D4" type="CSGPolygon3D" parent="Kiko/Spiky_Hair" unique_id=212756835]
+transform = Transform3D(0.05487986, 0.4930919, -0.062036596, -0.4969727, 0.05413486, -0.009355161, -0.002509226, 0.0626878, 0.4960483, 0.68912137, 1.1079886, -0.635)
+polygon = PackedVector2Array(0, 1, 1, -1, -1, -1)
+depth = 0.05
+material = SubResource("StandardMaterial3D_x0rvs")
+
+[node name="CSGPolygon3D5" type="CSGPolygon3D" parent="Kiko/Spiky_Hair" unique_id=686933357]
+transform = Transform3D(0.23990622, 0.43537328, -0.05380651, -0.43867835, 0.23774019, -0.0322633, -0.0025092212, 0.0626878, 0.4960483, 0.5820869, 1.6110115, -0.635)
+polygon = PackedVector2Array(0, 1, 1, -1, -1, -1)
+depth = 0.05
+material = SubResource("StandardMaterial3D_x0rvs")
