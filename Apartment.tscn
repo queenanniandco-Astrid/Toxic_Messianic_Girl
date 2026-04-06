@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://h5mhjxlykij"]
+
+[ext_resource type="Script" uid="uid://77b3h47sake1" path="res://node_3d.gd" id="1_p63oj"]
+[ext_resource type="Script" uid="uid://b3w0vxwbpse5c" path="res://mesh_instance_3d.gd" id="2_iemlq"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_p63oj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_iemlq"]
+
+[node name="Apartment" type="Node3D" unique_id=79033550]
+script = ExtResource("1_p63oj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=184024109]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1426096686]
+transform = Transform3D(4.9340324, 0, 0, 0, 3.121001, 0, 0, 0, 2.2371671, -0.008512676, -0.46950996, 0.08324003)
+mesh = SubResource("PlaneMesh_p63oj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=157810797]
+mesh = SubResource("BoxMesh_iemlq")
+script = ExtResource("2_iemlq")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=80076392]
+transform = Transform3D(0.99582577, -0.0027662388, 0.09123271, -0.024567481, 0.95452976, 0.29710162, -0.08790619, -0.29810283, 0.95047736, 1.3880327, 0.40935266, 2.8078632)
+fov = 93.53447
