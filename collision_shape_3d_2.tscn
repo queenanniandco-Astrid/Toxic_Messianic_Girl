@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bxnyngddxdap0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dqrqs"]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" unique_id=1519668983]
+shape = SubResource("CapsuleShape3D_dqrqs")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://77b3h47sake1" path="res://node_3d.gd" id="1_p63oj"]
 [ext_resource type="Script" uid="uid://b3w0vxwbpse5c" path="res://mesh_instance_3d.gd" id="2_iemlq"]
+[ext_resource type="Script" uid="uid://bc34pm2vq1emj" path="res://kiko.gd" id="3_x0rvs"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_p63oj"]
 
@@ -28,10 +29,18 @@ emission_energy_multiplier = 5.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x0rvs"]
 albedo_color = Color(0.13368082, 0.05749958, 0.096805744, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_x0rvs"]
+size = Vector3(6.550537, 1, 3.8031006)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x0rvs"]
+radius = 0.59375
+height = 1.2324219
+
 [node name="Apartment" type="Node3D" unique_id=79033550]
 script = ExtResource("1_p63oj")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=184024109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5694394, 0)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1426096686]
 transform = Transform3D(4.9340324, 0, 0, 0, 3.121001, 0, 0, 0, 2.2371671, -0.008512676, -0.46950996, 0.08324003)
@@ -43,10 +52,12 @@ mesh = SubResource("BoxMesh_iemlq")
 script = ExtResource("2_iemlq")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=80076392]
-transform = Transform3D(0.99582577, -0.0027662388, 0.09123271, -0.024567481, 0.95452976, 0.29710162, -0.08790619, -0.29810283, 0.95047736, 1.3880327, 0.40935266, 2.8078632)
+transform = Transform3D(0.99582577, -0.0027662388, 0.09123271, -0.024567481, 0.95452976, 0.29710162, -0.08790619, -0.29810283, 0.95047736, 1.3880327, 3.8191195, 4.5579834)
 fov = 93.53447
 
 [node name="Kiko" type="CharacterBody3D" parent="." unique_id=1461631463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.688373, 0.32621264)
+script = ExtResource("3_x0rvs")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Kiko" unique_id=1798541813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7230302, 0)
@@ -118,3 +129,14 @@ transform = Transform3D(0.23990622, 0.43537328, -0.05380651, -0.43867835, 0.2377
 polygon = PackedVector2Array(0, 1, 1, -1, -1, -1)
 depth = 0.05
 material = SubResource("StandardMaterial3D_x0rvs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Kiko" unique_id=1325812230]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5688586, -0.42128825, 0.45363832)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Kiko/StaticBody3D" unique_id=284958030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7962647, -2.2682908, 0.17987067)
+shape = SubResource("BoxShape3D_x0rvs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Kiko" unique_id=723269034]
+transform = Transform3D(1.21, 0, 0, 0, 1.860997, 0, 0, 0, 1.13, 0, 0.6643729, 0)
+shape = SubResource("CapsuleShape3D_x0rvs")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bxekyo0jslht5"]
+
+[ext_resource type="Script" uid="uid://bc34pm2vq1emj" path="res://kiko.gd" id="1_mg7q6"]
+[ext_resource type="PackedScene" uid="uid://bxnyngddxdap0" path="res://collision_shape_3d_2.tscn" id="2_uvdtm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uvdtm"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_g0oqc"]
+
+[node name="Kiko" type="CharacterBody3D" unique_id=1752948103]
+script = ExtResource("1_mg7q6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1608791419]
+shape = SubResource("CapsuleShape3D_uvdtm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1092163279]
+transform = Transform3D(0.6, 0, 0, 0, 1.5, 0, 0, 0, 0.6, 0, 0, 0)
+mesh = SubResource("CylinderMesh_g0oqc")
+
+[node name="CollisionShape3D2" parent="." unique_id=1519668983 instance=ExtResource("2_uvdtm")]
